@@ -133,7 +133,7 @@ function App() {
                 'rounded-lg px-3 py-2 text-sm font-medium',
                 duration > MAX_BOOKING_MINUTES
                   ? 'bg-amber-50 text-amber-700'
-                  : duration <= 0
+                  : !(duration > 0)
                     ? 'bg-red-50 text-red-700'
                     : 'bg-slate-50 text-slate-600',
               ].join(' ')}

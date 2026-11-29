@@ -1,0 +1,84 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 87b2f99..de2ad40 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -133,7 +133,7 @@ function App() {
+                 'rounded-lg px-3 py-2 text-sm font-medium',
+                 duration > MAX_BOOKING_MINUTES
+                   ? 'bg-amber-50 text-amber-700'
+-                  : duration <= 0
++                  : !(duration > 0)
+                     ? 'bg-red-50 text-red-700'
+                     : 'bg-slate-50 text-slate-600',
+               ].join(' ')}
+diff --git a/src/availability.ts b/src/availability.ts
+index e9bf27d..386c8de 100644
+--- a/src/availability.ts
++++ b/src/availability.ts
+@@ -57,11 +57,13 @@ export function checkAvailability(
+   };
+ }
+ 
++// Object.is (not ===) so that a check made with NaN inputs still counts as
++// "the same check" and its INVALID_INPUT verdict is shown (NaN !== NaN).
+ export function isSameCheck(a: CheckInputs, b: CheckInputs): boolean {
+   return (
+     a.roomId === b.roomId &&
+-    a.start === b.start &&
+-    a.end === b.end &&
+-    a.currentTime === b.currentTime
++    Object.is(a.start, b.start) &&
++    Object.is(a.end, b.end) &&
++    Object.is(a.currentTime, b.currentTime)
+   );
+ }
+diff --git a/src/components/TimeSelector.tsx b/src/components/TimeSelector.tsx
+index 0f619fc..31f3ead 100644
+--- a/src/components/TimeSelector.tsx
++++ b/src/components/TimeSelector.tsx
+@@ -9,23 +9,21 @@ interface TimeSelectorProps {
+ }
+ 
+ /**
+- * A numeric input that lets the user pick a time in 1-minute steps (0–1440).
+- * Stores minutes-from-midnight internally. Empty or non-numeric input falls
+- * back to the nearest valid bound so a NaN never reaches the checker.
++ * A numeric input for a time in minutes from midnight (0–1440).
++ * The raw value is passed through unchanged: an empty or non-numeric entry
++ * becomes NaN and an out-of-range entry is NOT clamped, so the checker's
++ * validation (validation.ts) rejects it with a visible INVALID_INPUT message
++ * instead of silently checking a different interval than the user typed.
+  */
+ export default function TimeSelector({ label, value, onChange }: TimeSelectorProps) {
+   const inputId = useId();
+ 
+   const handleChange = (raw: string) => {
+-    if (raw.trim() === '') {
+-      onChange(0);
+-      return;
+-    }
+-    const parsed = Number(raw);
+-    if (!Number.isFinite(parsed)) return;
+-    onChange(Math.min(DAY_END_MINUTES, Math.max(0, Math.round(parsed))));
++    onChange(raw.trim() === '' ? Number.NaN : Number(raw));
+   };
+ 
++  const inRange = Number.isFinite(value) && value >= 0 && value <= DAY_END_MINUTES;
++
+   return (
+     <div className="flex flex-col gap-1">
+       <label htmlFor={inputId} className="text-sm font-medium text-slate-600">
+@@ -38,11 +36,11 @@ export default function TimeSelector({ label, value, onChange }: TimeSelectorPro
+         min={0}
+         max={DAY_END_MINUTES}
+         step={1}
+-        value={value}
++        value={Number.isFinite(value) ? value : ''}
+         onChange={(e) => handleChange(e.target.value)}
+         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+       />
+-      <span className="text-xs text-slate-400">{minutesToLabel(value)}</span>
++      <span className="text-xs text-slate-400">{inRange ? minutesToLabel(value) : 'Enter 0–1440'}</span>
+     </div>
+   );
+ }

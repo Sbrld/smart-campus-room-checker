@@ -1,0 +1,28 @@
+# SAST: source pattern scan 2026-11-30T00:16:12+05:00
+dangerouslySetInnerHTML: 0
+innerHTML: 0
+eval(: 0
+new Function: 0
+localStorage: 0
+sessionStorage: 0
+fetch(: 0
+XMLHttpRequest: 0
+import.meta.env: 0
+api[_-]\?key: 0
+secret: 0
+password: 0
+token: 0
+
+## .env files:
+none
+## git history secret-like strings:
+-- Do not access, expose, or commit secrets.
++- **No secrets**: Never access, hardcode, log, expose, or commit secrets, API keys, tokens, or credentials.
++| **R-07** | Security | **Cause (challenged):** Hypothesized DOM XSS from rendered explanations/inputs or leaked LLM/Supabase API keys.<br>**Event (challenged):** Script injection via UI text or credential extraction from `dist/`.<br>**Consequence (challenged):** Browser script execution or unauthorized API access. | `ExplainSection`, `ResultBanner`, `mockAdapter.ts`, `dist/assets/*` | `Select-String` sink scan (`dangerouslySetInnerHTML`, `innerHTML`, `eval`, `fetch`, etc.): 0 matches in `src/`; `supabase\|realtime-js`: 0 matches in `src/` and `dist/assets/*` | 1 | 1 | **1** | `unsupported` | No mitigation needed; claim refuted by code and bundle evidence (React JSX escaping, offline mock adapter, zero network calls/secrets). | N/A | Verified via static regex scans on `src/` and `dist/assets/*`. | **1 (`1×1`) — Unsupported / not applicable.** |
++| **Security safeguards** | Partial | Client-only static app with 0 DOM/eval/network sinks in `src/` and 0 references to `supabase`/`realtime-js` in `src/` or `dist/assets/*`; `AGENTS.md` forbids secrets, external services, and production deployment. | `npm audit` fails with 25 advisories (exit code `1`); unused `@supabase/supabase-js` remains in `package.json`; automated secret-scanning tool **not executed**; no CI gate blocks vulnerable dependencies. |
++  - Automated secret-scanning run (**not executed**)
++  - Pushing to `main`, auto-merging, deploying, accessing secrets/credentials, or calling external APIs/backends.
++  - Core booking rules AC1–AC5 remain intact, and the security XSS/secret-leakage claim (`R-07`) was challenged and classified `unsupported`.
+-- No secrets, API keys, tokens, or credentials in code, config, or environment files. Do not create or commit `.env` files.
++- Do not access, expose, or commit secrets.
+-- [ ] No secrets, API keys, tokens, or credentials were added to any file (code, config, env, or docs).

@@ -1,0 +1,48 @@
+
+ RUN  v2.1.9 /home/claude/work/smart-campus-room-checker
+
+ ❯ src/__tests__/assignment06.common.test.tsx (11 tests | 2 failed) 708ms
+   × Assignment 06 common test suite > TC08 invalid: end beyond day 1330–1500 → INVALID_INPUT (not silently clamped) 58ms
+     → expected 'AVAILABLE' to be 'INVALID_INPUT' // Object.is equality
+   × Assignment 06 common test suite > TC09 invalid: empty Start field → INVALID_INPUT with "valid numbers" message 65ms
+     → expected 'PAST_START_TIME' to be 'INVALID_INPUT' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/assignment06.common.test.tsx > Assignment 06 common test suite > TC08 invalid: end beyond day 1330–1500 → INVALID_INPUT (not silently clamped)
+AssertionError: expected 'AVAILABLE' to be 'INVALID_INPUT' // Object.is equality
+
+Expected: "INVALID_INPUT"
+Received: "AVAILABLE"
+
+ ❯ src/__tests__/assignment06.common.test.tsx:64:78
+     62|   it('TC08 invalid: end beyond day 1330–1500 → INVALID_INPUT (not sile…
+     63|     render(<App />);
+     64|     expect(runCheck({ room: 'Lecture Hall A', start: '1330', end: '150…
+       |                                                                              ^
+     65|   });
+     66| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/assignment06.common.test.tsx > Assignment 06 common test suite > TC09 invalid: empty Start field → INVALID_INPUT with "valid numbers" message
+AssertionError: expected 'PAST_START_TIME' to be 'INVALID_INPUT' // Object.is equality
+
+Expected: "INVALID_INPUT"
+Received: "PAST_START_TIME"
+
+ ❯ src/__tests__/assignment06.common.test.tsx:69:73
+     67|   it('TC09 invalid: empty Start field → INVALID_INPUT with "valid numb…
+     68|     render(<App />);
+     69|     expect(runCheck({ room: 'Lecture Hall A', start: '', end: '690' })…
+       |                                                                         ^
+     70|     expect(screen.getByText(/Times must be valid numbers/i)).toBeTruth…
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  00:15:26
+   Duration  1.37s (transform 105ms, setup 0ms, collect 264ms, tests 708ms, environment 199ms, prepare 71ms)
+

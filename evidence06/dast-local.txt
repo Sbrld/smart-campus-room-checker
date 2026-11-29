@@ -1,0 +1,14 @@
+# DAST (local only, http://localhost:4173) 2026-11-30T00:16:16+05:00
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: text/html
+Cache-Control: no-cache
+Etag: W/"2c9-K1MIi4dQTnHk4URBwyrqx8hqvfs"
+Date: Sun, 29 Nov 2026 19:16:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+## Unknown path:
+200
+## Query-string reflection test:
+0
