@@ -57,11 +57,13 @@ export function checkAvailability(
   };
 }
 
+// Object.is (not ===) so that a check made with NaN inputs still counts as
+// "the same check" and its INVALID_INPUT verdict is shown (NaN !== NaN).
 export function isSameCheck(a: CheckInputs, b: CheckInputs): boolean {
   return (
     a.roomId === b.roomId &&
-    a.start === b.start &&
-    a.end === b.end &&
-    a.currentTime === b.currentTime
+    Object.is(a.start, b.start) &&
+    Object.is(a.end, b.end) &&
+    Object.is(a.currentTime, b.currentTime)
   );
 }

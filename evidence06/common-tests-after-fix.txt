@@ -1,0 +1,10 @@
+
+ RUN  v2.1.9 /home/claude/work/smart-campus-room-checker
+
+ ✓ src/__tests__/assignment06.common.test.tsx (11 tests) 816ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  00:15:44
+   Duration  1.49s (transform 117ms, setup 0ms, collect 266ms, tests 816ms, environment 219ms, prepare 47ms)
+
